@@ -16,26 +16,23 @@ button,a.action{display:block;width:100%;border:0;border-radius:14px;padding:15p
 #coords{font-variant-numeric:tabular-nums;color:var(--text)}
 small{display:block;color:var(--muted);line-height:1.5;margin-top:18px}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}
- .steps{list-style:none;padding:0;margin:14px 0}.steps li{display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:var(--muted);line-height:1.5}.steps b{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#06221c;font-size:14px}.steps strong{color:var(--text)}</style>
+ .steps{list-style:none;padding:0;margin:14px 0}.steps li{display:flex;gap:12px;align-items:flex-start;margin:12px 0;color:var(--muted);line-height:1.5}.steps b{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#06221c;font-size:14px}.steps strong{color:var(--text)}.instruction{margin:16px 0 8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#111b2a;color:var(--text);line-height:1.45}.instruction .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#06221c;font-weight:800;margin-right:8px}.hint{margin:5px 0 0 34px;font-size:13px;color:var(--muted)}</style>
 </head>
 <body>
 <main>
 <div class="brand">DAVAО COMTECH</div>
 <h1>I-share ang Imong Lokasyon</h1>
 <p>Aron matabangan ka namo, i-share ang imong kasamtangang lokasyon o pilia ang lugar sa mapa.</p>
+<div class="instruction"><span class="num">1</span><strong>Pislita ang “Kuhaa ang Akong Lokasyon”.</strong><p class="hint">⬇️ Ang buton nga imong i-click naa dayon sa ubos.</p></div>
 <button class="primary" id="locate">📍 Kuhaa ang Akong Lokasyon</button>
+<div class="instruction"><span class="num">2</span><strong>Kung mangayo og permiso ang cellphone, pislita ang “Allow” o “Allow while using the site”.</strong><p class="hint">Kini nga permiso mogawas sa imong cellphone screen.</p></div>
+<div class="instruction"><span class="num">3</span><strong>Kung makita na ang imong lokasyon, pislita ang “Ablihi ang Messenger ug Kopyaha ang Lokasyon”.</strong><p class="hint">Ang button makita sa ubos human makuha ang lokasyon.</p></div>
 <button class="secondary" id="manual">Pilia ang Lokasyon sa Google Maps</button>
 <div id="status" role="status" aria-live="polite">Wala pa kay napiling lokasyon. Kuhaa una ang imong lokasyon.</div>
-<button class="primary" id="send" hidden>Share Location</button>
+<button class="primary" id="send" hidden>Ablihi ang Messenger ug Kopyaha ang Lokasyon</button>
+<div class="instruction"><span class="num">4</span><strong>Sa Messenger, pislita ug dugay ang kahon sa mensahe, unya pilia ang “Paste”.</strong><p class="hint">Mogawas ang imong location link sa message box.</p></div>
+<div class="instruction"><span class="num">5</span><strong>Pislita ang “Send” sa Messenger.</strong><p class="hint">Human niini, madawat na namo ang imong lokasyon.</p></div>
 <hr>
-<h2 style="font-size:20px">Unsaon Pagpadala sa Imong Lokasyon</h2>
-<ol class="steps">
-<li><b>1</b><span>Pislita ang buton nga <strong>“Kuhaa ang Akong Lokasyon”</strong> sa ibabaw.</span></li>
-<li><b>2</b><span>Kung mangayo og permiso ang cellphone, pislita ang <strong>“Allow”</strong> o <strong>“Allow while using the site”</strong>.</span></li>
-<li><b>3</b><span>Tan-awa kung sakto ang lokasyon nga makita. Dayon pislita ang buton nga <strong>“Ablihi ang Messenger ug Kopyaha ang Lokasyon”</strong>.</span></li>
-<li><b>4</b><span>Moabli ang Messenger sa among chat. Pislita ug dugay ang kahon sa mensahe, unya pilia ang <strong>“Paste”</strong>. Mogawas na ang imong lokasyon nga mensahe.</span></li>
-<li><b>5</b><span>Pislita ang <strong>“Send”</strong> sa Messenger aron maipadala ang imong lokasyon.</span></li>
-</ol>
 <p><strong>Privacy:</strong> Makuh-an lamang ang imong lokasyon human nimo tugotan. Siguroa nga sakto kini sa dili pa ipadala.</p>
 <small>Kung dili mogana ang GPS, ablihi ang Google Maps, pangitaa o i-pin ang imong lugar, ug i-share ang link sa Messenger.</small>
 </main>
