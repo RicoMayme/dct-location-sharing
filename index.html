@@ -28,7 +28,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <div id="status" role="status" aria-live="polite">No location selected yet. Get your location first.</div>
 <button class="primary" id="send" hidden>Share Location</button>
 <hr>
-<p><strong>How it works:</strong> Tap “Get My Current Location” and allow GPS access. After getting your location, tap “Open Messenger & Copy Location.” Messenger will open directly to our chat and your location message will already be copied. Paste it into the chat and tap Send.</p><p><strong>Privacy:</strong> Your location is only accessed after you allow it. Review it before sharing. This page cannot press Messenger’s Send button for you.</p>
+<p><strong>How it works:</strong> Tap “Get My Current Location” and allow GPS access. After getting your location, tap “Open Messenger & Copy Location.” Messenger will open to our chat with the location message prefilled when supported. Check it and tap Send.</p><p><strong>Privacy:</strong> Your location is only accessed after you allow it. Review it before sharing. This page cannot press Messenger’s Send button for you.</p>
 <small>If GPS does not work, use Google Maps to find your place and share its map link in Messenger.</small>
 </main>
 <script>
@@ -41,18 +41,15 @@ function setLocation(label,link){
  send.hidden=false;
  send.textContent='Open Messenger & Copy Location';
 }
-send.addEventListener('click',async()=>{
+send.addEventListener('click',()=>{
  if(!chosen){statusEl.textContent='Please get your location first.';return;}
  const message='Hello Davao ComTech! Here is my location: '+chosen;
- try{
-  await navigator.clipboard.writeText(message);
-  statusEl.textContent='Location message copied. Opening your Davao ComTech Messenger chat…';
- }catch(e){
-  statusEl.textContent='Messenger is opening. If the message was not copied, copy this link: '+chosen;
- }
- // Open the Page conversation directly. The browser cannot paste into Messenger
- // or press Send on the user's behalf; paste is the final client-side action.
- window.location.href='https://m.me/davaocomtech';
+ // Try Messenger's Page-link text parameter to prefill the chat composer.
+ // Messenger may ignore it depending on app/browser version; the recipient
+ // must still review and tap Send.
+ const messengerUrl='https://m.me/davaocomtech?text='+encodeURIComponent(message);
+ statusEl.textContent='Opening Messenger with your location message… If the text box is empty, tap and hold it, then Paste.';
+ window.location.href=messengerUrl;
 });
 document.getElementById('locate').addEventListener('click',()=>{
  if(!navigator.geolocation){statusEl.textContent='GPS is not supported by this browser. Please use Google Maps.';return;}
