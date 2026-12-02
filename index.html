@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ceb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Davao ComTech | Share Your Location</title>
+<title>Davao ComTech | I-share ang Imong Lokasyon</title>
 <style>
 :root{color-scheme:dark;--bg:#101827;--panel:#182337;--text:#f3f6fb;--muted:#aab7ca;--accent:#35c6a5;--line:#2b3a52}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#101827,#142b35);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;display:grid;place-items:center;padding:20px}
@@ -21,23 +21,23 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <body>
 <main>
 <div class="brand">DAVAО COMTECH</div>
-<h1>Share Your Location</h1>
-<p>To help us assist you, share your current location pin or choose a place on the map.</p>
-<button class="primary" id="locate">📍 Get My Current Location</button>
-<button class="secondary" id="manual">Choose a Location on Google Maps</button>
-<div id="status" role="status" aria-live="polite">No location selected yet. Get your location first.</div>
+<h1>I-share ang Imong Lokasyon</h1>
+<p>Aron matabangan ka namo, i-share ang imong kasamtangang lokasyon o pilia ang lugar sa mapa.</p>
+<button class="primary" id="locate">📍 Kuhaa ang Akong Lokasyon</button>
+<button class="secondary" id="manual">Pilia ang Lokasyon sa Google Maps</button>
+<div id="status" role="status" aria-live="polite">Wala pa kay napiling lokasyon. Kuhaa una ang imong lokasyon.</div>
 <button class="primary" id="send" hidden>Share Location</button>
 <hr>
-<h2 style="font-size:20px">How to Send Your Location</h2>
+<h2 style="font-size:20px">Unsaon Pagpadala sa Imong Lokasyon</h2>
 <ol class="steps">
-<li><b>1</b><span>Tap <strong>Get My Current Location</strong>.</span></li>
-<li><b>2</b><span>When your phone asks for permission, tap <strong>Allow</strong> or <strong>Allow while using the site</strong>.</span></li>
-<li><b>3</b><span>Check the location shown on this page. Then tap <strong>Open Messenger & Copy Location</strong>.</span></li>
-<li><b>4</b><span>Messenger will open our chat. Tap and hold the message box, then tap <strong>Paste</strong>. Your location message should appear.</span></li>
-<li><b>5</b><span>Tap the <strong>Send</strong> button in Messenger.</span></li>
+<li><b>1</b><span>Pislita ang buton nga <strong>“Kuhaa ang Akong Lokasyon”</strong> sa ibabaw.</span></li>
+<li><b>2</b><span>Kung mangayo og permiso ang cellphone, pislita ang <strong>“Allow”</strong> o <strong>“Allow while using the site”</strong>.</span></li>
+<li><b>3</b><span>Tan-awa kung sakto ang lokasyon nga makita. Dayon pislita ang buton nga <strong>“Ablihi ang Messenger ug Kopyaha ang Lokasyon”</strong>.</span></li>
+<li><b>4</b><span>Moabli ang Messenger sa among chat. Pislita ug dugay ang kahon sa mensahe, unya pilia ang <strong>“Paste”</strong>. Mogawas na ang imong lokasyon nga mensahe.</span></li>
+<li><b>5</b><span>Pislita ang <strong>“Send”</strong> sa Messenger aron maipadala ang imong lokasyon.</span></li>
 </ol>
-<p><strong>Privacy:</strong> Your location is accessed only after you allow it. Please check the location before sending.</p>
-<small>If GPS does not work, use Google Maps to find your place and share its map link in Messenger.</small>
+<p><strong>Privacy:</strong> Makuh-an lamang ang imong lokasyon human nimo tugotan. Siguroa nga sakto kini sa dili pa ipadala.</p>
+<small>Kung dili mogana ang GPS, ablihi ang Google Maps, pangitaa o i-pin ang imong lugar, ug i-share ang link sa Messenger.</small>
 </main>
 <script>
 const statusEl=document.getElementById('status');
@@ -47,27 +47,27 @@ function setLocation(label,link){
  chosen=link;
  statusEl.innerHTML=label;
  send.hidden=false;
- send.textContent='Open Messenger & Copy Location';
+ send.textContent='Ablihi ang Messenger ug Kopyaha ang Lokasyon';
 }
 send.addEventListener('click',async()=>{
- if(!chosen){statusEl.textContent='Please get your location first.';return;}
+ if(!chosen){statusEl.textContent='Kuhaa una ang imong lokasyon.';return;}
  const message='Hello Davao ComTech! Here is my location: '+chosen;
  try{
   await navigator.clipboard.writeText(message);
-  statusEl.textContent='Location message copied. Opening our Messenger chat. In Messenger, tap and hold the message box and choose Paste, then Send.';
+  statusEl.textContent='Nakopya na ang mensahe sa lokasyon. Moabli na ang among Messenger chat. Pislita ug dugay ang kahon sa mensahe, pilia ang “Paste”, dayon pislita ang “Send”.';
  }catch(e){
-  statusEl.textContent='Opening Messenger. If copy did not work, return here and copy the map link shown above.';
+  statusEl.textContent='Moabli na ang Messenger. Kung wala makopya, balik dinhi ug kopyaha ang link sa mapa.';
  }
  window.location.href='https://m.me/davaocomtech';
 });
 document.getElementById('locate').addEventListener('click',()=>{
- if(!navigator.geolocation){statusEl.textContent='GPS is not supported by this browser. Please use Google Maps.';return;}
- statusEl.textContent='Requesting location permission…';
+ if(!navigator.geolocation){statusEl.textContent='Dili suportado sa browser ang GPS. Palihog gamita ang Google Maps.';return;}
+ statusEl.textContent='Nangayo og permiso sa lokasyon…';
  navigator.geolocation.getCurrentPosition(pos=>{
   const lat=pos.coords.latitude.toFixed(6),lon=pos.coords.longitude.toFixed(6);
   const url='https://maps.google.com/?q='+lat+','+lon;
-  setLocation('Location acquired: <span id="coords">'+lat+', '+lon+'</span><br><a href="'+url+'" target="_blank" rel="noopener" style="color:#35c6a5">View on map</a>',url);
- },err=>{statusEl.textContent=err.code===1?'You did not allow location access. You can still use Google Maps.':'Could not get your GPS location. Try outdoors or use Google Maps.';},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  setLocation('Nakuha na ang lokasyon: <span id="coords">'+lat+', '+lon+'</span><br><a href="'+url+'" target="_blank" rel="noopener" style="color:#35c6a5">Tan-awa sa mapa</a>',url);
+ },err=>{statusEl.textContent=err.code===1?'Wala nimo gitugotan ang lokasyon. Mahimo gihapon nimong gamiton ang Google Maps.':'Wala makuha ang GPS location. Sulayi sa gawas o gamita ang Google Maps.';},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 });
 document.getElementById('manual').addEventListener('click',()=>window.open('https://maps.google.com','_blank','noopener'));
 </script>
