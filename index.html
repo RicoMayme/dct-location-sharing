@@ -35,7 +35,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 const statusEl=document.getElementById('status');
 const send=document.getElementById('send');
 let chosen='';
-function setLocation(label,link){chosen=link;statusEl.innerHTML=label;send.href='https://m.me/davaocomtech';send.onclick=function(){const msg='Maayong adlaw, Davao ComTech! Mao ni akong location: '+chosen;window.open('https://m.me/davaocomtech?ref='+encodeURIComponent(msg),'_blank','noopener');return false;};}
+function setLocation(label,link){chosen=link;statusEl.innerHTML=label;send.textContent='I-share ang location sa Messenger';send.onclick=async function(){if(!chosen){statusEl.textContent='Pilia una ang imong location.';return false;}const msg='Maayong adlaw, Davao ComTech! Mao ni akong location: '+chosen;try{if(navigator.share){await navigator.share({text:msg,url:chosen});return false;}}catch(e){if(e.name==='AbortError')return false;}try{await navigator.clipboard.writeText(msg);statusEl.textContent='Na-copy ang location message. Ablihi ang Messenger ug i-paste sa chat.';}catch(e){statusEl.textContent='Kopyaha kini nga link ug i-send sa Messenger: '+chosen;}window.open('https://m.me/davaocomtech','_blank','noopener');return false;};}
 document.getElementById('locate').addEventListener('click',()=>{
  if(!navigator.geolocation){statusEl.textContent='Dili suportado sa browser ang GPS. Palihog gamita ang Google Maps.';return;}
  statusEl.textContent='Nangayo og location permission…';
